@@ -25,9 +25,9 @@ add_library(RenderHW2D
     src/Render.cpp
 	src/Shader.cpp
 	src/Window.cpp
+	src/Shader.h
 	
 	include/Render.h
-	include/Shader.h
 	include/Window.h
     
 )
