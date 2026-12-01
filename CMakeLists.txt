@@ -26,7 +26,7 @@ add_library(RenderHW2D
     
 )
 
-add_executable(Test test/main.cpp)
+add_executable(Render2DTest test/main.cpp)
 
 target_link_libraries(RenderHW2D PUBLIC Interfaces)
 
