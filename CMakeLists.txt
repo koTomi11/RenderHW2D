@@ -22,9 +22,13 @@ FetchContent_MakeAvailable(Interfaces)
 
 # Futtatható állomány (executable) létrehozása a forrásfájlokból
 add_library(RenderHW2D 
-    src/Render.cpp 
+    src/Render.cpp
+	src/Shader.cpp
+	src/Window.cpp
     
 )
+
+target_include_directories(RenderHW2D PUBLIC include)
 
 add_executable(Render2DTest test/main.cpp)
 
