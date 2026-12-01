@@ -26,13 +26,13 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(glad)
 
 FetchContent_Declare(
-	glfw3
+	glfw
     GIT_REPOSITORY  https://github.com/glfw/glfw.git
     GIT_TAG   3.5.1
 	)
 
 
-FetchContent_MakeAvailable(glfw3)
+FetchContent_MakeAvailable(glfw)
 
 # Futtatható állomány (executable) létrehozása a forrásfájlokból
 add_library(RenderHW2D 
