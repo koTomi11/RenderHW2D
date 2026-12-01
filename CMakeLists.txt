@@ -31,4 +31,4 @@ add_executable(Test test/main.cpp)
 target_link_libraries(RenderHW2D PUBLIC Interfaces)
 
 # Fejlécfájlok mappájának hozzáadása a célponthoz (target)
-//target_include_directories(my_app PRIVATE include)
+#target_include_directories(my_app PRIVATE include)
