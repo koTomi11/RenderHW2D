@@ -12,13 +12,13 @@ include(FetchContent)
 
 # 2. A külső könyvtár megadása (pl. Git repository és konkrét verzió/tag)
 FetchContent_Declare(
-    interfaces
+    Interfaces
     GIT_REPOSITORY https://github.com/koTomi11/Interfaces.git
     GIT_TAG        main  # Mindig konkrét tag-et vagy commit hash-t használj!
 )
 
 # 3. Letöltés és a könyvtár CMake célpontjainak elérhetővé tétele
-FetchContent_MakeAvailable(fmt)
+FetchContent_MakeAvailable(Interfaces)
 
 # Futtatható állomány (executable) létrehozása a forrásfájlokból
 add_library(RenderHW2D 
@@ -28,7 +28,7 @@ add_library(RenderHW2D
 
 add_executable(Test test/main.cpp)
 
-target_link_libraries(RenderHW2D PUBLIC interfaces)
+target_link_libraries(RenderHW2D PUBLIC Interfaces)
 
 # Fejlécfájlok mappájának hozzáadása a célponthoz (target)
 target_include_directories(my_app PRIVATE include)
