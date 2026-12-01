@@ -28,6 +28,7 @@ FetchContent_Declare(
 	glfw3
     GIT_REPO  https://github.com/glfw/glfw.git
     GIT_TAG   3.5.1
+	)
 
 FetchContent_MakeAvailable(glad)
 FetchContent_MakeAvailable(glfw3)
