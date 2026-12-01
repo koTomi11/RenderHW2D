@@ -47,7 +47,7 @@ add_library(RenderHW2D
 )
 
 target_link_libraries(RenderHW2D PUBLIC glad)
-target_link_libraries(RenderHW2D PUBLIC glfw3)
+target_link_libraries(RenderHW2D PUBLIC glfw)
 target_include_directories(RenderHW2D PUBLIC include)
 
 add_executable(Render2DTest test/main.cpp)
