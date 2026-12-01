@@ -29,6 +29,7 @@ add_library(RenderHW2D
 add_executable(Render2DTest test/main.cpp)
 
 target_link_libraries(RenderHW2D PUBLIC Interfaces)
+target_link_libraries(Render2DTest PUBLIC RenderHW2D)
 
 # Fejlécfájlok mappájának hozzáadása a célponthoz (target)
 #target_include_directories(my_app PRIVATE include)
