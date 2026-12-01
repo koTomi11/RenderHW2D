@@ -16,9 +16,15 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/koTomi11/Interfaces.git
     GIT_TAG        main  # Mindig konkrét tag-et vagy commit hash-t használj!
 )
-
-# 3. Letöltés és a könyvtár CMake célpontjainak elérhetővé tétele
 FetchContent_MakeAvailable(Interfaces)
+
+FetchContent_Declare(
+    glad
+    GIT_REPOSITORY https://github.com/dav1dde/glad.git
+    GIT_TAG        09b4969c56779f7ddf8e6176ec1873184aec890f
+)
+
+FetchContent_MakeAvailable(glad)
 
 # Futtatható állomány (executable) létrehozása a forrásfájlokból
 add_library(RenderHW2D 
@@ -32,6 +38,7 @@ add_library(RenderHW2D
     
 )
 
+target_link_libraries(RenderHW2D PUBLIC glad)
 target_include_directories(RenderHW2D PUBLIC include)
 
 add_executable(Render2DTest test/main.cpp)
