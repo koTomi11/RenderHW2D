@@ -48,7 +48,8 @@ endif()
 FetchContent_Declare(
     glad
     GIT_REPOSITORY https://github.com/Dav1dde/glad.git
-    GIT_TAG        v0.1.36 # A stabil v0 verzió kiválóan beépül a CMake-be
+    GIT_TAG        v0.1.36
+    GIT_SHALLOW    FALSE
 )
 FetchContent_MakeAvailable(glad)
 
