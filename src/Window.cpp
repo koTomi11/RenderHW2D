@@ -1,6 +1,6 @@
 #include <Window.h>
 #include <iostream>
-
+#include <cstring>
 
 
 void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
@@ -121,12 +121,16 @@ bool Window::isMouseRightClick()
 
 int Window::getMouseX()
 {
-	return m_mouseX;
+	double curX, curY;
+	glfwGetCursorPos(m_window, &curX, &curY);
+	return curX;
 }
 
 int Window::getMouseY()
 {
-	return m_mouseY;
+	double curX, curY;
+	glfwGetCursorPos(m_window, &curX, &curY);
+	return curY;
 }
 
 void Window::poolEvent()
@@ -162,4 +166,22 @@ int Window::getHeight()
 	int width, height;
 	glfwGetWindowSize(m_window, &width, &height);
 	return height;
+}
+
+void Window::setWindowPos(int x, int y)
+{
+	glfwSetWindowPos(m_window, x, y);
+}
+
+int Window::getWindowPosX()
+{
+	int x, y;
+	glfwGetWindowPos(m_window, &x, &y);
+	return x;
+}
+int Window::getWindowPosY()
+{
+	int x, y;
+	glfwGetWindowPos(m_window, &x, &y);
+	return y;
 }

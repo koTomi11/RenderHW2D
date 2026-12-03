@@ -40,4 +40,9 @@ public:
 
 	int getMouseX() override;
 	int getMouseY() override;
+
+	void setWindowPos(int x, int y) override;
+
+	 int getWindowPosX() override;
+	 int getWindowPosY() override;
 };
