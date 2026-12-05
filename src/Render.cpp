@@ -16,9 +16,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 
-
-
-Font::Font(IRender2d* r, std::string fileName)
+Font::Font(IRender2d* r, std::string fileName, int size)
 {
 	std::string path(ASSET_PATH);
 	path.append(fileName);
@@ -30,12 +28,12 @@ Font::Font(IRender2d* r, std::string fileName)
 
 	}
 
-	std::streamsize size = font_file.tellg();
-	std::vector<unsigned char> font_buffer(size);
+	std::streamsize fileSize = font_file.tellg();
+	std::vector<unsigned char> font_buffer(fileSize);
 
 
 	font_file.seekg(0, std::ios::beg);
-	if (!font_file.read(reinterpret_cast<char*>(font_buffer.data()), size)) {
+	if (!font_file.read(reinterpret_cast<char*>(font_buffer.data()), fileSize)) {
 		std::cerr << "Hiba történt a beolvasás során!" << std::endl;
 	}
 	font_file.close();
@@ -49,7 +47,7 @@ Font::Font(IRender2d* r, std::string fileName)
 
 	const int atlas_width = 512;
 	const int atlas_height = 512;
-	const float font_size = 10;
+	const float font_size = size;
 
 	std::vector<unsigned char> atlas_pixels(atlas_width * atlas_height, 0);
 
@@ -407,7 +405,7 @@ void Render::drawString(int x, int y, std::string str)
 	x += m_posX;
 	y += m_posY;
 
-	Font font = m_fonts[0];
+	Font font = m_fonts[m_fontId];
 
 	glm::vec2 v[4], t[4];
 	float posX = x;
@@ -511,12 +509,12 @@ void Render::allocateBuffer(GLuint buffer, GLuint target, GLuint usage, void* da
 	glBufferData(target, size, data, usage);
 }
 
-unsigned int Render::loadFont(std::string fileName)
+unsigned int Render::loadFont(std::string fileName, int size)
 {
 
 
 
-	Font f(this, fileName);
+	Font f(this, fileName, size);
 	m_fonts.push_back(f);
 	m_fontAtlas = f.m_atlas;
 	return m_fonts.size() - 1;
@@ -589,4 +587,22 @@ void Render::allocateBuffers(int verticesCount, int indicesCount)
 	glDisableVertexAttribArray(0);
 	glDisableVertexAttribArray(1);
 	glDisableVertexAttribArray(2);
+}
+
+void Render::setFont(int fontId)
+{
+	m_fontId = fontId;
+}
+
+int Render::getStringLength(std::string str)
+{
+
+	float size = 0;
+	for (int i = 0; i < str.length(); i++)
+	{
+		size += m_fonts[m_fontId].packedChars[str[i] - codePointOfFirstChar].xadvance * 2;
+		
+	}
+
+	return (int)size;
 }

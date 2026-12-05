@@ -11,6 +11,9 @@
 #define codePointOfFirstChar  32   // ASCII of ' '(Space)
 #define charsToIncludeInFontAtlas  95 // Include 95 charecters
 
+
+
+
 class Font
 {
 
@@ -24,7 +27,7 @@ public:
 	stbtt_packedchar packedChars[charsToIncludeInFontAtlas];
 	stbtt_aligned_quad alignedQuads[charsToIncludeInFontAtlas];
 
-	Font(IRender2d* r, std::string fileName);
+	Font(IRender2d* r, std::string fileName, int size);
 
 	void getVerticesOfChar(char ch, float size, float* posX, float posy, glm::vec2* vPos, glm::vec2* texCoords);
 
@@ -98,6 +101,7 @@ public:
 	GLuint m_ibo;
 	GLuint m_whiteTexture;
 	GLuint m_fontAtlas;
+	int m_fontId;
 	std::vector<Font> m_fonts;
 	std::vector<DrawCmd> cmds;
 	std::vector<Vertex> m_vertices;
@@ -119,7 +123,7 @@ public:
 	void drawString(int x, int y, std::string str);
 
 	unsigned int loadImage(std::string fileName);
-	unsigned int loadFont(std::string fileName);
+	unsigned int loadFont(std::string fileName, int size);
 
 	unsigned int loadImage(unsigned char* pixels, int width, int height, int nComps);
 
@@ -128,6 +132,7 @@ public:
 	void fillRect(int x, int y, int width, int height);
 	void fillCircle(int x, int y, int r);
 
+	void setFont(int fontId);
 	void setColor(unsigned char r, unsigned char g, unsigned char b);
 	void setLineWidth(int s);
 	void setPos(int x, int y);
@@ -136,6 +141,7 @@ public:
 
 	void deleteBuffers();
 	void allocateBuffers(int verticesCount, int indicesCount);
+	int getStringLength(std::string str);
 
 
 private:
