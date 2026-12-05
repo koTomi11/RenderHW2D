@@ -17,7 +17,7 @@ public:
 	GLFWwindow* m_window;
 	int m_width, m_height;
 
-	std::string m_typedText;
+	std::string m_typedBuffer;
 	int m_mouseX, m_mouseY;
 	bool m_lastKeyDown[255];
 	bool m_currentKeyDown[255];
@@ -25,9 +25,14 @@ public:
 	bool m_lastMouseButton[3];
 
 
-	Window(int width, int height);
+	Window();
 
-	void poolEvent();
+	void propDecoration(bool b);
+	void propFullScreen(bool b);
+	void propWindowSize(int width, int height);
+	void openWindow();
+
+	void poolEvents();
 	void swapBuffers();
 	bool isClose();
 	void drawBuffer(unsigned char* pixels);
@@ -45,4 +50,9 @@ public:
 
 	 int getWindowPosX() override;
 	 int getWindowPosY() override;
+
+	 std::string getTypeBuffer() ;
+	 void clearTypeBuffer() ;
+	 void destroy();
+
 };

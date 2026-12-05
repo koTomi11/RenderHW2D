@@ -11,9 +11,6 @@
 #define codePointOfFirstChar  32   // ASCII of ' '(Space)
 #define charsToIncludeInFontAtlas  95 // Include 95 charecters
 
-
-
-
 class Font
 {
 

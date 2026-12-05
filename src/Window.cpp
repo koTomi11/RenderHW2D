@@ -39,7 +39,7 @@ void character_callback(GLFWwindow* window, unsigned int codepoint)
 {
 
 	Window* w = static_cast<Window*>(glfwGetWindowUserPointer(window));
-	w->m_typedText.push_back((char)codepoint);
+	w->m_typedBuffer.push_back((char)codepoint);
 }
 
 void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
@@ -60,32 +60,34 @@ void drop_callback(GLFWwindow* window, int count, const char** paths)
 	}
 }
 
-Window::Window(int width, int height)
+void Window::propDecoration(bool b)
+{
+	glfwWindowHint(GLFW_DECORATED, b ? GLFW_TRUE : GLFW_FALSE);
+}
+
+void Window::propFullScreen(bool b)
+{
+	glfwWindowHint(GLFW_MAXIMIZED, b ? GLFW_TRUE : GLFW_FALSE);
+}
+
+void Window::propWindowSize(int width, int height)
+{
+	m_width = width; m_height = height;
+}
+
+void Window::openWindow()
 {
 
-	m_width = width; m_height = height;
 	memset(m_mouseButton, 0, 3);
 	memset(m_currentKeyDown, 0, 255);
 
-	if (!glfwInit()) {
-		std::cerr << "Nem sikerült inicializálni a GLFW-t!" << std::endl;
-
-	}
-
-	glfwWindowHint(GLFW_MAXIMIZED, GLFW_FALSE);
-	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-	m_window = glfwCreateWindow(m_width, m_height, "OpenGL + GLAD Teszt", NULL, NULL);
+	m_window = glfwCreateWindow(500, 300, "OpenGL + GLAD Teszt", NULL, NULL);
 	if (!m_window) {
 		std::cerr << "Nem sikerült létrehozni a GLFW ablakot!" << std::endl;
 		glfwTerminate();
 
 	}
 	glfwSetWindowUserPointer(m_window, this);
-	glfwSetWindowPos(m_window, 200, 100);
 
 	glfwSetKeyCallback(m_window, key_callback);
 	glfwSetCursorPosCallback(m_window, cursor_position_callback);
@@ -102,10 +104,26 @@ Window::Window(int width, int height)
 
 	}
 
-	std::cout << "OpenGL Verzio: " << glGetString(GL_VERSION) << std::endl;
-	std::cout << "Videokartya: " << glGetString(GL_RENDERER) << std::endl;
-
 	glViewport(0, 0, getWidth(), getHeight());
+}
+
+Window::Window()
+{
+
+	m_width = 900;
+	m_height = 700;
+
+	if (!glfwInit()) {
+		std::cerr << "Nem sikerült inicializálni a GLFW-t!" << std::endl;
+
+	}
+
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+
+	
 
 }
 
@@ -133,7 +151,7 @@ int Window::getMouseY()
 	return curY;
 }
 
-void Window::poolEvent()
+void Window::poolEvents()
 {
 	glfwPollEvents();
 }
@@ -184,4 +202,19 @@ int Window::getWindowPosY()
 	int x, y;
 	glfwGetWindowPos(m_window, &x, &y);
 	return y;
+}
+
+std::string Window::getTypeBuffer()
+{
+	return m_typedBuffer;
+}
+
+void Window::clearTypeBuffer()
+{
+	m_typedBuffer.clear();
+}
+
+void Window::destroy()
+{
+	glfwDestroyWindow(m_window);
 }
