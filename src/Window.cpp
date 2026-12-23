@@ -81,7 +81,7 @@ void Window::openWindow()
 	memset(m_mouseButton, 0, 3);
 	memset(m_currentKeyDown, 0, 255);
 
-	m_window = glfwCreateWindow(500, 300, "OpenGL + GLAD Teszt", NULL, NULL);
+	m_window = glfwCreateWindow(m_width, m_height, "  ", NULL, NULL);
 	if (!m_window) {
 		std::cerr << "Nem sikerült létrehozni a GLFW ablakot!" << std::endl;
 		glfwTerminate();
@@ -115,16 +115,11 @@ Window::Window()
 
 	if (!glfwInit()) {
 		std::cerr << "Nem sikerült inicializálni a GLFW-t!" << std::endl;
-
 	}
 
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-
-	
-
 }
 
 bool Window::isMouseLeftClick()
