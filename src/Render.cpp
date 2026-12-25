@@ -594,11 +594,15 @@ void Render::setFont(int fontId)
 	m_fontId = fontId;
 }
 
-int Render::getStringLength(std::string str)
+int Render::getStringLength(std::string str, int length)
 {
+	if (length == 0)
+	{
+		length = str.length();
+	}
 
 	float size = 0;
-	for (int i = 0; i < str.length(); i++)
+	for (int i = 0; i < length; i++)
 	{
 		size += m_fonts[m_fontId].packedChars[str[i] - codePointOfFirstChar].xadvance * 2;
 		

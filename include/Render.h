@@ -138,7 +138,7 @@ public:
 
 	void deleteBuffers();
 	void allocateBuffers(int verticesCount, int indicesCount);
-	int getStringLength(std::string str);
+	int getStringLength(std::string str, int length);
 
 
 private:
